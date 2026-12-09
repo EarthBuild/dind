@@ -116,13 +116,24 @@ push-new-tag:
             exit 1
         END
     END
+    # ALIAS_TAG is an optional floating tag (e.g. "alpine" or "ubuntu") moved to this image.
+    # Only the newest release of each distribution sets it, so older releases never move it backwards.
+    ARG ALIAS_TAG=""
+    # PUSH_LATEST also moves the "latest" tag to this image. Only set alongside ALIAS_TAG for the newest alpine release.
+    ARG PUSH_LATEST="false"
     ARG --required CR_HOST
     FROM $CR_HOST/$CR_ORG/$IMAGE_NAME:$TAG_WITH_DATE
     LET new_tag="$(echo ${TAG_WITH_DATE%-*})"
     IF [ "$new_tag" = "$TAG_WITH_DATE" ]
        RUN --no-cache echo "failed to remove date from tag $TAG_WITH_DATE" && exit 1
     END
-    SAVE IMAGE --push $CR_HOST/$CR_ORG/$IMAGE_NAME:$new_tag
+    IF [ -z "$ALIAS_TAG" ]
+        SAVE IMAGE --push $CR_HOST/$CR_ORG/$IMAGE_NAME:$new_tag
+    ELSE IF [ "$PUSH_LATEST" = "true" ]
+        SAVE IMAGE --push $CR_HOST/$CR_ORG/$IMAGE_NAME:$new_tag $CR_HOST/$CR_ORG/$IMAGE_NAME:$ALIAS_TAG $CR_HOST/$CR_ORG/$IMAGE_NAME:latest
+    ELSE
+        SAVE IMAGE --push $CR_HOST/$CR_ORG/$IMAGE_NAME:$new_tag $CR_HOST/$CR_ORG/$IMAGE_NAME:$ALIAS_TAG
+    END
 
 # push-new-tag-multi-platform builds push-new-tag using both amd64 & arm64 platforms.
 push-new-tag-multi-platform:
