@@ -23,7 +23,8 @@ release:
     END
     COPY --dir --pass-args common+get-image-info/image-info .
     LET image_tag="$(cat image-info/tag)-$datetime"
-    BUILD --pass-args common+push-new-tag-multi-platform --TAG_WITH_DATE=$image_tag
+    # ubuntu-26.04 is the newest ubuntu release, so it owns the floating ubuntu tag
+    BUILD --pass-args common+push-new-tag-multi-platform --TAG_WITH_DATE=$image_tag --ALIAS_TAG=ubuntu
 
 # test-build will build a test image that is pushed to a temporary registry and run tests against it
 test-build:

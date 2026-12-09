@@ -22,7 +22,8 @@ release:
     END
     COPY --dir --pass-args common+get-image-info/image-info .
     LET image_tag="$(cat image-info/tag)-$datetime"
-    BUILD --pass-args common+push-new-tag-multi-platform --TAG_WITH_DATE=$image_tag
+    # alpine-3.24 is the newest alpine release, so it also owns the floating alpine and latest tags
+    BUILD --pass-args common+push-new-tag-multi-platform --TAG_WITH_DATE=$image_tag --ALIAS_TAG=alpine --PUSH_LATEST=true
 
 # test-build will build a test image that is pushed to a temporary registry and run tests against it
 test-build:
