@@ -28,6 +28,8 @@ dependencies that will trigger new versions of the dind images such as the docke
     │   └── Earthfile
     ├── alpine-3.24
     │   └── Earthfile
+    ├── alpine-3.25
+    │   └── Earthfile
     ├── ubuntu-20.04
     │   └── Earthfile
     └── ubuntu-24.04

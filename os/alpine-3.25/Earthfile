@@ -1,0 +1,41 @@
+VERSION --build-auto-skip 0.8
+
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+
+IMPORT ../../common AS common
+
+ARG --global OS_IMAGE=alpine
+
+ARG --global OS_VERSION=3.25
+# renovate: datasource=custom.alpine-docker depName=alpine_3_25/docker packageName=3.25 versioning=loose
+ARG --global DOCKER_VERSION=29.10.1-r0
+
+# DIR_PATH must match the directory name of this Earthfile
+ARG --global DIR_PATH=$OS_IMAGE-$OS_VERSION
+
+# release builds the image using a new datetime as a suffix and run tests against the pushed image, then finally retag and push the image without the datetime suffix
+release:
+    RUN --no-cache date --utc +%Y%m%d%H%M%S > datetime
+    LET datetime="$(cat datetime)"
+    WAIT
+        BUILD --pass-args common+build-and-test --SUFFIX=$datetime
+    END
+    COPY --dir --pass-args common+get-image-info/image-info .
+    LET image_tag="$(cat image-info/tag)-$datetime"
+    # alpine-3.25 is the newest alpine release, so it also owns the floating alpine and latest tags
+    BUILD --pass-args common+push-new-tag-multi-platform --TAG_WITH_DATE=$image_tag --ALIAS_TAG=alpine --PUSH_LATEST=true
+
+# test-build will build a test image that is pushed to a temporary registry and run tests against it
+test-build:
+    BUILD --pass-args common+build-and-test --IMAGE_NAME="dindtest"
+
+# build builds a dind image
+build:
+    BUILD --pass-args --platform=linux/amd64 --platform=linux/arm64 common+build
+
+# test runs test for a dind image
+# runs tests against the temporary image built by +test-build
+test:
+    BUILD --pass-args common+alpine-kind-test
+    BUILD --pass-args common+alpine-docker-compose-test
+    BUILD --pass-args common+test
