@@ -46,6 +46,7 @@ jobs:
           - alpine-3.22
           - alpine-3.23
           - alpine-3.24
+          - alpine-3.25
           - ubuntu-20.04
           - ubuntu-24.04
           - ubuntu-26.04
