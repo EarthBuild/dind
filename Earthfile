@@ -11,7 +11,7 @@ lint:
 
 # lint-renovate validates the Renovate configuration file
 lint-renovate:
-    FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+    FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392
     WORKDIR /workspace
     RUN npm install -g renovate@latest
     COPY .github/renovate.json5 .github/renovate.json5
