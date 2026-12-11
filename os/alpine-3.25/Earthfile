@@ -8,7 +8,7 @@ ARG --global OS_IMAGE=alpine
 
 ARG --global OS_VERSION=3.25
 # renovate: datasource=custom.alpine-docker depName=alpine_3_25/docker packageName=3.25 versioning=loose
-ARG --global DOCKER_VERSION=29.10.1-r0
+ARG --global DOCKER_VERSION=29.10.2-r0
 
 # DIR_PATH must match the directory name of this Earthfile
 ARG --global DIR_PATH=$OS_IMAGE-$OS_VERSION

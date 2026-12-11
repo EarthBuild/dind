@@ -21,7 +21,7 @@ For which the current latest tags (respectively) are:
 * `alpine-3.22-docker-28.3.3-r5`
 * `alpine-3.23-docker-29.5.2-r0`
 * `alpine-3.24-docker-29.9.3-r1`
-* `alpine-3.25-docker-29.10.1-r0`
+* `alpine-3.25-docker-29.10.2-r0`
 * `ubuntu-20.04-docker-28.1.1-1`
 * `ubuntu-24.04-docker-29.10.1-1`
 * `ubuntu-26.04-docker-29.10.1-1`
